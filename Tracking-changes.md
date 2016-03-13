@@ -43,7 +43,8 @@ messages `imapfw/types/message.py`.
 
 * Depends on the combination of both the left and right repositories. Changing
   of repository is not expected because the "previous state" makes only sense
-  according to the other side.
+  according to both sides.
+* All state backends must share the same internal API.
 
 
 ## The 3-way merge approach
