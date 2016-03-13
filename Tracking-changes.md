@@ -47,6 +47,8 @@ messages `imapfw/types/message.py`.
 * All state backends must share the same internal API.
 * Backends are supposedly about the underlying database format (text, sqlite,
   etc).
+* With a correct state backend we should be able to avoid unnecessary remote
+  requests.
 
 
 ## The 3-way merge approach
