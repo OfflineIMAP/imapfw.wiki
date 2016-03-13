@@ -72,10 +72,17 @@ As for offlineimap, it's possible to add a new entry-point to the engine.
 
 ```
 
-### Needs further thinking
+#### Pros
 
-* All successful writes of the drivers must be forwarded to the state?
-  * This means engine must be aware of the result of the write operations.
+* Engine was supposed to be the right place for a 3-way merge algo.
+
+#### Cons
+
+* All the successful writes of the drivers must be forwarded to the state. This
+  means engine must be aware of the result of the write operations. Expected
+  hard to get it right in fully async environement.
+
+
 
 ## One side state controller
 
@@ -93,10 +100,14 @@ worker).
 
 ```
 
-### Needs further thinking
+#### Cons
 
-* All successful writes of one side must be forwarded to the other.
-  * This means engine must be aware of the result of the write operations.
+* All the successful writes of one side must be forwarded to the other.  This
+  means engine must be aware of the result of the write operations for one
+  (arbitrary) side, at least.
+  * Might be hard to get it right in fully async environement.
+  * Is it the expected job for a sync engine?
+
 
 
 ## worker state and controller
