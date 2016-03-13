@@ -155,6 +155,8 @@ The state-controller has an API that returns a list of changes since last known 
 
 The merge engine will collect the changes one end and execute them on the other. It needs to be aware of conflicting actions, and somehow resolve them, either automatically (one end has priority), failing, or requesting user action.
 
+When the engine is satisfied that a uid is in sync, it should notify both ends to update their cached state. The cached state should not be updated by the controller on reads, probably could be updated on writes.
+
 This would play nice with features like offlineimap's `maxage`. On the other hand, both replicas may drift away from each other. So maybe we need to list all the messages on both ends and make sure that the data coincides after a sync.
 
 
