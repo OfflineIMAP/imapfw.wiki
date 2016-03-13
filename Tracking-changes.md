@@ -45,6 +45,8 @@ messages `imapfw/types/message.py`.
   of repository is not expected because the "previous state" makes only sense
   according to both sides.
 * All state backends must share the same internal API.
+* Backends are supposedly about the underlying database format (text, sqlite,
+  etc).
 
 
 ## The 3-way merge approach
