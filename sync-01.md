@@ -59,12 +59,11 @@ else:
 
 ## Cons
 
-* All the successful writes of the drivers must be forwarded to the state. This
-  means the engine must track the results of the write operations. Hence, the
-  engine has to wait for each write. This defeats the benefits of the async
-  environment and is likely not performance friendly.
-* Leads to possible incoherent syncs when updates on the state fail. Known and
-  issue in offlineimap which is not well-solved. Next sync might create
+* All the successful writes of the drivers must be forwarded to the engine. This
+  means the engine must track the results of all the write operations. This
+  defeats the benefits of the async environment and is likely not performance friendly.
+* Leads to possible incoherent syncs when updates on the state fail. This is a known
+  issue in offlineimap which is not well-solved and next sync might create
   duplicates.
 
 
