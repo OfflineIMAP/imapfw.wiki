@@ -30,20 +30,21 @@ As for offlineimap, it's possible to add a new entry-point to the engine.
 ```
 right.search(searchConditions=None) # Async
 left.search(searchConditions=None) # Async
-stateSearchResults = state.search_sync(searchConditions=None) # Sync
+stateMessages = state.search_sync(searchConditions=None) # Sync
 
-rightSearchResults = right.getSearchResult_sync() # Sync
-leftSearchResults = left.getSearchResult_sync() # Sync
+rightMessages = right.getSearchResult_sync() # Sync
+leftMessages = left.getSearchResult_sync() # Sync
 
 # The 3-way merge.
 
 # Sample: apply changes on the left side.
 # That's the sad part. We must ensure each write is sucessful to update the
-# state.
+# state. We have to process each write sequentially (in a loop) for all the
+# updated messages.
 success = left.update_sync(message) # Sync mode and slow.
 if success is True:
-  stateSucess = state.update_sync(message) # Sync mode and additional time overhead.
-  if stateSucess is not True:
+  stateSuccess = state.update_sync(message) # Sync mode and additional time overhead.
+  if stateSuccess is not True:
     # Bad. The state backend is not properly aligned with the real data.
     # Taking actions here means new synchronized calls.
 else:
