@@ -28,9 +28,9 @@ As for offlineimap, it's possible to add a new entry-point to the engine.
 
 * In the engine:
 ```
-right.search(searchConditions=None) # Async
-left.search(searchConditions=None) # Async
-stateMessages = state.search_sync(searchConditions=None) # Sync
+right.search(searchConditions) # Async
+left.search(searchConditions) # Async
+stateMessages = state.search_sync(searchConditions) # Sync
 
 rightMessages = right.getSearchResult_sync() # Sync
 leftMessages = left.getSearchResult_sync() # Sync
