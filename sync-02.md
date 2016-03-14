@@ -29,8 +29,8 @@ controller of the drivers.
 
 * In the engine:
 ```
-left.search(searchConditions=None) # Async
-right.search(searchConditions=None) # Async
+left.search(searchConditions) # Async
+right.search(searchConditions) # Async
 ```
 
 * In the controller (so in the driver worker):
