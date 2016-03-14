@@ -53,10 +53,10 @@ messages `imapfw/types/message.py`.
 
 ## Designs
 
-* [[sync-01]]
-* [[sync-02]]
-* [[sync-03]]
-* [[sync-04]]
+* [[sync-01]], the 3-way merge approach (like in offlineimap)
+* [[sync-02]], worker state and controller
+* [[sync-03]], one side state controller
+* [[sync-04]], local state on each driver
 
 ## Requires further thinking
 
