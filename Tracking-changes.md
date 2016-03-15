@@ -39,6 +39,21 @@ Each driver is a "full flavored" driver, with all the chained controllers.
 The most important objects passed between the engine and the drivers are the
 messages `imapfw/types/message.py`.
 
+## Implementation design
+
+If required, the Message objects can actually do more than just holding email
+data and metadata. The drivers are designed to provide the high-level Message
+objects.  So, they are available very soon. They are already supposed to go from
+one end to the other.
+
+Message objects have collection support via the Messages class.
+
+The idea is to enable the Messages and Message object to support Python
+comparison either directly or by casting the types:
+```
+syncMessage = SyncMessage(message)
+```
+
 ## Known pre-requisites for the state backend
 
 * Depends on the combination of both the left and right repositories. Changing
@@ -57,6 +72,7 @@ messages `imapfw/types/message.py`.
 * [[sync-02]], worker state and controller
 * [[sync-03]], one side state controller
 * [[sync-04]], local state on each driver
+* [[sync-05]], state for remotes
 
 ## Requires further thinking
 
