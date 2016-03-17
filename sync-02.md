@@ -77,6 +77,7 @@ for message in mergedMessages:
 ## Cons
 
 * The full merging code algo is dispatched.
+* The engine needs a way to update the chain of controllers.
 
 
 <!--

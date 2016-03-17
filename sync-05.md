@@ -58,17 +58,15 @@ return mergedMessages # To the engine.
 
 * Only remote repositories are attached a state. The state is given the other
   side name (or whatever uniq) so that the data can be properly namespaced.
-
 * No need for a merge algo. Only *updated messages* are returned by the
   **drivers**.
-
 * Engine gets damn simple!
 
 ## Cons
 
 * The writes of the drivers must support both creation and update. Not sure this
   is a real con: this might be required whatever the design...
-
+* The engine needs a way to update the chain of controllers.
 
 <!--
 vim: expandtab ts=2

@@ -93,6 +93,7 @@ then...
 * There may be irreconciliable states in which the last known state on both ends
   do not match, and no reasonable action is available. Those will be rare, but
   need to be dealt with.
+* The engine needs a way to update the chain of controllers.
 
 
 

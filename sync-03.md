@@ -45,6 +45,7 @@ right.update_sync(mergedMessages) # We have to keep track on successful writes.
 * Keeping track on write results might be hard to get it right in fully async
   environement.
 * Very complex implementation.
+* The engine needs a way to update the chain of controllers.
 
 
 
