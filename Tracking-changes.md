@@ -69,7 +69,8 @@ syncMessage = SyncMessage(message)
 ## Designs
 
 * [[sync-01]], the 3-way merge approach (like in offlineimap)
-* [[sync-02]], worker state and controller
+* [[sync-02]], state worker and controller
+  * [[sync-07]], two state workers and controllers
 * [[sync-03]], one side state controller
 * [[sync-04]], local state on each driver
 * [[sync-05]], state for remotes
