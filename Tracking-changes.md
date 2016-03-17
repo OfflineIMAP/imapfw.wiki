@@ -73,6 +73,7 @@ syncMessage = SyncMessage(message)
 * [[sync-03]], one side state controller
 * [[sync-04]], local state on each driver
 * [[sync-05]], state for remotes
+* [[sync-06]], no merge
 
 ## Requires further thinking
 
