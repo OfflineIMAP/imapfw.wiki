@@ -41,6 +41,7 @@ stateMessages = self.state.getSearchResult_sync() # Sync
 
 # 2-way merge algo between stateMessages and messages.
 
+# Returns only the messages that changed since last sync.
 return mergedMessages # To the engine.
 ```
 
@@ -49,11 +50,11 @@ return mergedMessages # To the engine.
 leftMessages = left.getSearchResult_sync() # Sync
 rightMessages = right.getSearchResult_sync() # Sync
 
-# 2-way merge between both sides.
+# 2-way merge between both sides. Would only be usefull to discard identical
+# changes made on both sides.
 
 # Sample: apply the changes on the left side.
-
-left.update(mergedMessages) # Async
+left.update(rightMessages) # Async
 ```
 
 * In the controller (so in the driver worker):
@@ -76,8 +77,10 @@ for message in mergedMessages:
 
 ## Cons
 
-* The full merging code algo is dispatched.
+* The full merging code algo is dispatched. Is it really a cons?
 * The engine needs a way to update the chain of controllers.
+* The state backend will be a bottleneck for concurrent read access from
+  controllers. Using two different backends would help performance.
 
 
 <!--
