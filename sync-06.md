@@ -4,6 +4,8 @@
 With this design, there is no merge at all. The updates are blindly forwarded to
 the drivers by the engine.
 
+**This won't work. We have no idea what was changed since previous sync.**
+
 ```
 
   {worker}                        {worker}                         {worker}
