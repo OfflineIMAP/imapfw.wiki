@@ -46,10 +46,12 @@ data and metadata. The drivers are designed to provide the high-level Message
 objects.  So, they are available very soon. They are already supposed to go from
 one end to the other.
 
-Message objects have collection support via the Messages class.
+Message objects have collection support via the `Messages` class.
 
-The idea is to enable the Messages and Message object to support Python
-comparison either directly or by casting the types:
+~~The idea is to enable the Messages and Message object to support Python
+comparison either directly or by casting the types:~~
+While still subject to changes and discussions, more high-level type might
+help to compare messages:
 ```
 syncMessage = SyncMessage(message)
 ```
