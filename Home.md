@@ -1,4 +1,4 @@
 # Design
 
 - [[Tracking changes]]
-- [[Ressources]]
+- [[Resources]]
