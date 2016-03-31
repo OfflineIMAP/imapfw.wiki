@@ -13,8 +13,8 @@ controller of the drivers.
       {worker}                    {worker}                            {worker}
 +---------+-------+             +----------+                     +-------+----------+
 |         |       |             |          |                     |       |          |
-|  left   |       |   (drives)  |          |      (drives)       |       |  right   |
-|  driver | state |<------------|  engine  +-------------------->| state |  driver  |
+|  left   | state |   (drives)  |          |      (drives)       | state |  right   |
+|  driver | contr |<------------|  engine  +-------------------->| contr |  driver  |
 |         |       |             |          |                     |       |          |
 +---------+-------+             +----------+                     +-------+----------+
               | |                                                  | |
