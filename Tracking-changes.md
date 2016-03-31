@@ -19,6 +19,17 @@ compatibiliy requires to handle their own database. A backend storing the data
 within the Maildir would be great, too (e.g. in a `maildir/mailbox/.state`
 path).
 
+## Glossary
+
+* **storage**: database (Maildir, IMAP, etc).
+* **driver**, **D**: enables basic operations on a storage.
+* **stateController**, **sC**: controller for a driver to help syncing.
+* **state Backend**, **sB**: a driver for the previous sync state implementing
+  support for one format.
+* **current state**: the data we get via a driver at some point in time.
+* **previous sync state**, **PSS**: recorded data of previous synced state
+  serving as a base for the next sync.
+
 ## The current architecture
 
 To allow aynchronous I/O, imapfw relies on workers. The engine queries the
