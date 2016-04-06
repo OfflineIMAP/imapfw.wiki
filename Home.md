@@ -1,13 +1,14 @@
 
-# Features and TODO
+### Features and TODO
 
+- [[Features]]
 - [[TODO]]
 
-# Resources for contributors
+### Resources for contributors
 
 - [[Resources]]
 - [[Git]]
 
-# Design
+### Design
 
 - [[Tracking changes]]

@@ -56,4 +56,5 @@ most of the times and run full syncs from time to time).
 
 - ~~[ ] Quick sync~~.
 - [ ] Enable fine-grained tuning for syncing.
+- [ ] Diff of the repositories.
 
