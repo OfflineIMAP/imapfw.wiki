@@ -78,6 +78,86 @@ for message in mergedMessages:
       # to avoid further unaligned state at "low performance penalty".
 ```
 
+## Concerns
+
+### Misalignments
+
+Misalignments might arise when:
+
+* left driver and left state match
+
+and
+
+* right driver and right state match
+
+and
+
+* left and right data are differents.
+
+#### Possible fixes
+
+1. **At discover time, the state controllers compare the current data (in driver)
+with the **other state**.**
+   * **Pros**:
+     * Design is very resilient on update errors.
+     * Channel to our state might be removed.
+   * **Cons**:
+     * ?
+
+The fix (1) for misalignments enable good resilience on update errors.
+
+### The 2-way merge in the engine
+
+The 2-way merge in the engine aims at filtering unneccessary changes when both
+sides changed the same way.
+
+However, if the engine filters updates then the respective state is never
+updated with the change.  This would make state controllers to always provide
+unneccessary messages, filtered again and again for next syncs.
+
+#### Possible fixes
+
+1. **Remove the 2-way merge in the engine.**
+   * **Pros**:
+     * Less code.
+   * **Cons**:
+     * Drivers might get unneccessary changes.
+2. **Enable the engine to update the states.**
+   * **Pros**:
+     * Engine still filters unneccessary changes.
+   * **Cons**:
+     * Two more communication channels.
+3. **The engine *mark* the unneccessary changes in the messages objects as
+unneccessary for the drivers. So, the other state controller propagates those
+changes to the other state only (not to the drivers) at update time.**
+   * **Pros**:
+     * Message objects metadata are fully described. This should make both support
+       for fine-grained tuning and exposing conflicts/changes to the rascal easy.
+   * **Cons**:
+     * ?
+4. **At update time, mark the unneccessary changes in the other state controller.**
+   * **Pros**:
+     * ?
+   * **Cons**:
+     * We must retain the collection of changes gathered at discover time (RAM
+       overhead) in each state controller or make other reads to our state (might
+       reduce perfs).
+     * The same filtering results are computed twice (at each side).
+5. **The engine filters and stores the filtered changes to its own database on disk.**
+   * **Pros**:
+     * ?
+   * **Cons**:
+     * One more channel and one more backend to get this async.
+     * Yet another database on disk.
+     * The database has to be merged at some point to update both states.
+
+We need a way to avoid drivers to try to apply unneccessary changes. Not trying
+to filter out unneccessary changes would harm (performence, at least). There is
+no obvious solution for this concern. However, the fix (3) looks to enable very
+good flexibility at low cost. It is compatible with the fix (1) about
+misalignments.
+
+
 ## Pros
 
 * The sync engine and controllers hold simple 2-way merge algos.
