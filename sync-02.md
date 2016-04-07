@@ -12,6 +12,7 @@ controller of the drivers.
 +---------+-------+             +----------+                     +-------+----------+
 |         |       |   (drives)  |          |      (drives)       |       |          |
 |  driver | state |<------------|  engine  +-------------------->| state |  driver  |
+|         | contr |             |          |                     | contr |          |
 |         |       |             |          |                     |       |          |
 +---------+-------+             +----------+                     +-------+----------+
               |                                                      |
@@ -20,6 +21,7 @@ controller of the drivers.
 +----------+  |                                                      |
 |          |  |                   (drives)                           |
 |  state   +<-+------------------------------------------------------+
+|  driver  |
 |          |
 +----------+
 
@@ -62,10 +64,11 @@ left.update(rightMessages) # Async
 for message in mergedMessages:
   success = self.driver.updateMessage(message)
   if success is True:
-    stateSuccess = self.state.updateMessage(message)
+    stateSuccess = self.state.updateMessage(message) # Async
     if stateSuccess is not True:
-      # Bad. We might take action here like possibly tag the email on disk
-      # to avoid further unaligned state at "low performance penalty".
+      # Bad. We might take action here like rollback the changes in the driver
+      # or tag the email in the state # to avoid further unaligned state at "low
+      # performance penalty".
 ```
 
 ## Pros
@@ -77,10 +80,14 @@ for message in mergedMessages:
 
 ## Cons
 
-* The full merging code algo is dispatched. Is it really a cons?
-* The engine needs a way to update the chain of controllers.
 * The state backend will be a bottleneck for concurrent read access from
   controllers. Using two different backends would help performance.
+
+## Possible improvements
+
+The state will get concurrent reads at discover time. However, if we know which
+state database to load early, we would load it in RAM before we get read
+requests.
 
 
 <!--
