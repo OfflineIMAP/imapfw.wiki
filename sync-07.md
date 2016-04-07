@@ -96,8 +96,8 @@ and
 
 #### Possible fixes
 
-1. **At discover time, the state controllers compare the current data (in driver)
-with the **other state**.**
+1. At discover time, the state controllers compares the current data (in driver)
+with the **other state**.
    * **Pros**:
      * Design is very resilient on update errors.
      * Channel to our state might be removed.
@@ -117,25 +117,25 @@ unneccessary messages, filtered again and again for next syncs.
 
 #### Possible fixes
 
-1. **Remove the 2-way merge in the engine.**
+1. Remove the 2-way merge in the engine.
    * **Pros**:
      * Less code.
    * **Cons**:
      * Drivers might get unneccessary changes.
-2. **Enable the engine to update the states.**
+2. Enable the engine to update the states.
    * **Pros**:
      * Engine still filters unneccessary changes.
    * **Cons**:
      * Two more communication channels.
-3. **The engine *mark* the unneccessary changes in the messages objects as
+3. The engine *mark* the unneccessary changes in the messages objects as
 unneccessary for the drivers. So, the other state controller propagates those
-changes to the other state only (not to the drivers) at update time.**
+changes to the other state only (not to the drivers) at update time.
    * **Pros**:
      * Message objects metadata are fully described. This should make both support
        for fine-grained tuning and exposing conflicts/changes to the rascal easy.
    * **Cons**:
      * ?
-4. **At update time, mark the unneccessary changes in the other state controller.**
+4. At update time, mark the unneccessary changes in the other state controller.
    * **Pros**:
      * ?
    * **Cons**:
@@ -143,7 +143,7 @@ changes to the other state only (not to the drivers) at update time.**
        overhead) in each state controller or make other reads to our state (might
        reduce perfs).
      * The same filtering results are computed twice (at each side).
-5. **The engine filters and stores the filtered changes to its own database on disk.**
+5. The engine filters and stores the filtered changes to its own database on disk.
    * **Pros**:
      * ?
    * **Cons**:
