@@ -96,7 +96,7 @@ and
 
 #### Possible fixes
 
-1. At discover time, the state controllers compares the current data (in driver)
+1. At discover time, each state controller compares the current data (in driver)
 with the **other state**.
    * **Pros**:
      * Design is very resilient on update errors.
@@ -104,7 +104,53 @@ with the **other state**.
    * **Cons**:
      * ?
 
-The fix (1) for misalignments enable good resilience on update errors.
+~~The fix (1) for misalignments enable good resilience on update errors.~~ This
+won't work on write failures.
+
+```
+left driver --- left SC --- engine --- right SC --- right driver
+left state  --------------------------------------- right driver
+```
+
+* t1: discover
+
+```
+M1 +R --- M1L +R --- engine --- M1R -F --- M1 -F
+M1 ------------------------------------------ M1
+```
+
+* t2: merge & pass
+
+```
+M1 +R --- M1R +R-F --- merge --- M1L +R-F --- M1 -F
+M1 --------------------------------------------- M1
+```
+
+* t3: updates (left fail)
+
+```
+M1 +R --- M1R +R-F --- merge --- M1L +R-F --- M1 +R-F
+M1 +R-F ------------------------------------------ M1
+```
+
+##### Next sync
+
+* t1: discover
+
+```
+M1 +R --- M1L +R --- merge --- (none) --- M1 +R-F
+M1 +R-F -------------------------------------- M1
+```
+
+* t2: merge & pass
+
+```
+M1 +R --- (none) --- merge --- M1 +R --- M1 +R-F
+M1 +R-F -------------------------------------- M1
+```
+
+**Quite wrong...**
+
 
 ### The 2-way merge in the engine
 
