@@ -21,6 +21,11 @@
 
 - [ ] Introduce CONTRIBUTING. [assigned @nicolas33]
 
+## Rascal
+
+- [ ] Expose IMAP timeout.
+- [ ] Sane & documented minimal rascal.
+
 
 ## Features
 
